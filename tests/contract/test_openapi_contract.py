@@ -24,7 +24,7 @@ def test_openapi_declares_quote_response_contract(client: TestClient) -> None:
     assert "200" in post["responses"]
     ref = post["responses"]["200"]["content"]["application/json"]["schema"]["$ref"]
     component = schema["components"]["schemas"][ref.rsplit("/", 1)[-1]]
-    assert REQUIRED_FIELDS <= set(component["properties"])
+    assert set(component["properties"]).issuperset(REQUIRED_FIELDS)
     assert set(component["required"]) == REQUIRED_FIELDS
 
 

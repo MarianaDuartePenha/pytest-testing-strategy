@@ -35,11 +35,17 @@ def create_app(coupons: CouponRepository, clock: Clock) -> FastAPI:
 
     @app.exception_handler(CouponNotFoundError)
     async def _not_found(request: Request, exc: CouponNotFoundError) -> JSONResponse:
-        return JSONResponse(status_code=404, content={"error": "coupon_not_found", "detail": str(exc)})
+        return JSONResponse(
+            status_code=404,
+            content={"error": "coupon_not_found", "detail": str(exc)},
+        )
 
     @app.exception_handler(PricingError)
     async def _domain_error(request: Request, exc: PricingError) -> JSONResponse:
-        return JSONResponse(status_code=400, content={"error": type(exc).__name__, "detail": str(exc)})
+        return JSONResponse(
+            status_code=400,
+            content={"error": type(exc).__name__, "detail": str(exc)},
+        )
 
     @app.get("/health", tags=["platform"])
     def health() -> dict[str, str]:
